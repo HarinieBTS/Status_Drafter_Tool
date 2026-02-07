@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Status Reports</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h2>Status Reports</h2>
+<div id="reports"></div>
+
+<script>
+async function loadReports() {
+    const res = await fetch("/api/getStatus");
+    const data = await res.json();
+
+    let html = "";
+    data.forEach(item => {
+        html += `
+            <div class="card">
+                <h3>${item.name} (${item.date})</h3>
+                <p><b>Completed:</b> ${item.completed}</p>
+                <p><b>Progress:</b> ${item.progress}</p>
+                <p><b>Blockers:</b> ${item.blockers}</p>
+                <p><b>Next Plan:</b> ${item.nextplan}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("reports").innerHTML = html;
+}
+
+loadReports();
+</script>
+
+</body>
+</html>

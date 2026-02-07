@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Status Drafter Tool</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <h1 class="title">Status Drafter Tool</h1>
+
+    <div class="form-container">
+        <form id="statusForm">
+
+            <input type="text" placeholder="Employee Name" id="name" required>
+
+            <textarea placeholder="Tasks Completed" id="completed"></textarea>
+
+            <textarea placeholder="Tasks In Progress" id="progress"></textarea>
+
+            <textarea placeholder="Blockers" id="blockers"></textarea>
+
+            <textarea placeholder="Next Day Plan" id="nextplan"></textarea>
+
+            <button type="submit">Submit Status</button>
+
+        </form>
+    </div>
+
+    <a class="view-link" href="/report.html">View Status Reports</a>
+
+</div>
+
+<script>
+document.getElementById("statusForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        completed: document.getElementById("completed").value,
+        progress: document.getElementById("progress").value,
+        blockers: document.getElementById("blockers").value,
+        nextplan: document.getElementById("nextplan").value
+    };
+
+    await fetch("/api/addStatus", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    alert("Status Submitted Successfully");
+});
+</script>
+
+</body>
+</html>
